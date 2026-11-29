@@ -7,23 +7,23 @@
   "kbs": [
     {
       "slug": "motor-one",
-      "source": "Motor-One",
+      "source": "Motor-KB",
       "title": "电机知识库",
-      "subtitle": "分卷版 · 7 卷 + 总览",
-      "description": "从磁路、能量法与三相坐标出发，穿过本体、功率电子、控制、NVH 与设计成本，最后收进一册速查。",
+      "subtitle": "20 卷扩展版 · 20 卷 + 总览",
+      "description": "从数学与场、磁路、三相坐标出发，穿过本体、功率电子、控制理论、FOC 与无传感器、NVH、热与机械，最后落到应用、制造、测试和速查。",
       "topics": [
         "磁路",
-        "控制",
+        "FOC",
         "NVH",
-        "设计",
-        "速查"
+        "热设计",
+        "测试"
       ],
       "unit": "卷",
       "order": 1
     },
     {
       "slug": "hq-one",
-      "source": "HQ-One",
+      "source": "HQ-KB",
       "title": "BHS HQ 横切机",
       "subtitle": "电气订单处理知识库",
       "description": "从横切机原理、EPLAN 图纸、Beckhoff IO 与 SV 需求，到 BOM、SAP、改图流程和英文图纸表达，覆盖 HQ 订单处理的完整链路。",
@@ -41,8 +41,8 @@
       "slug": "eplan-kb",
       "source": "EPLAN-KB",
       "title": "EPLAN 绘图知识库",
-      "subtitle": "HQ 横切机 · AZARIA 234 页图纸案例",
-      "description": "以 AZARIA 项目为案例，从项目输入、图框骨架、页结构与符号，到主回路、PLC/IO、端子电缆、报表 BOM 与输出评审，按实际出图流程整理。",
+      "subtitle": "第三版 · AZARIA 228 页图纸案例",
+      "description": "以 AZARIA 订单为案例，从项目输入、图框骨架、页结构与符号，到主回路、PLC/IO、端子电缆、报表 BOM 与输出评审，按实际出图流程整理。",
       "topics": [
         "EPLAN",
         "电气图纸",

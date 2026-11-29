@@ -142,12 +142,12 @@ a { color: inherit; }
   white-space: nowrap;
 }
 
-.wordmark svg {
-  width: 19px;
-  height: 19px;
+.wordmark-mark {
+  width: 26px;
+  height: 26px;
   align-self: center;
   flex: none;
-  color: var(--accent);
+  object-fit: contain;
 }
 
 .wordmark small {

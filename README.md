@@ -4,8 +4,8 @@
 
 当前收录：
 
-- **电机知识库**（`Motor-One/`）：7 卷 + 总览
-- **BHS HQ 横切机**（`HQ-One/`）：45 篇 + 总览
+- **电机知识库**（`Motor-KB/`）：20 卷 + 总览
+- **BHS HQ 横切机**（`HQ-KB/`）：45 篇 + 总览
 - **EPLAN 绘图知识库**（`EPLAN-KB/`）：22 篇 + 总览
 
 ## 本地运行
@@ -35,15 +35,14 @@ npm run build
 │  ├─ index.html         首页模板（<!--kb:...--> 占位符由构建替换）
 │  ├─ 404.html
 │  ├─ _headers
-│  └─ assets/
-│     ├─ app.css
-│     └─ favicon.svg
+│  └─ assets/           app.css、图标（ICO / PNG / maskable）
 ├─ scripts/
 │  ├─ build.mjs          扫描 kbs.json，复制知识库，生成首页与 404
 │  └─ serve.mjs          本地预览 + 自动重建
-├─ Motor-One/            知识库 HTML 与资源
-├─ HQ-One/
+├─ Motor-KB/             知识库 HTML 与资源
+├─ HQ-KB/
 ├─ EPLAN-KB/
+├─ design/               图标源文件 airjelly-color.png
 ├─ kbs.json              知识库清单
 ├─ wrangler.jsonc        Cloudflare Workers 静态资源配置
 ├─ dist/                 构建产物（不提交）
@@ -95,9 +94,9 @@ npm run build
 
 这些知识页由 `answer-me-with-html` 技能从 Markdown 源稿生成。源稿留在知识库目录里，但不随站点发布：
 
-- `Motor-One/src/`：8 份 Markdown，`index.md` 与 `01-physics.md` … `07-reference.md`
-- `HQ-One/drafts/`：46 份 Markdown，编号与已发布的 HTML 一一对应
-- `EPLAN-KB/`：没有源稿，只有 HTML
+- `Motor-KB/src/`：21 份 Markdown，`index.md` 与 `01-math-em.md` … `20-reference.md`
+- `HQ-KB/drafts/`：46 份 Markdown，`00-index.md` 对应 `index.html`
+- `EPLAN-KB/drafts/`：28 份 Markdown，`index.md` 对应 `index.html`
 
 更新一页的流程：
 
@@ -105,10 +104,10 @@ npm run build
 2. 用 `answer-me-with-html` 技能重新生成该页，用 `-o` 直接写到知识库目录，文件名与源稿同名：
 
    ```text
-   am render HQ-One/drafts/01-hq-overview.md -o HQ-One/01-hq-overview.html
+   am render HQ-KB/drafts/01-hq-overview.md -o HQ-KB/01-hq-overview.html
    ```
 
-   `HQ-One/drafts/00-index.md` 对应 `HQ-One/index.html`。在 Claude Code 里也可以直接说“用 answer-me-with-html 重新生成 HQ-One/drafts/01-hq-overview.md，输出到 HQ-One/01-hq-overview.html”。
+   `HQ-KB/drafts/00-index.md` 对应 `HQ-KB/index.html`。在 Claude Code 里也可以直接说“用 answer-me-with-html 重新生成 HQ-KB/drafts/01-hq-overview.md，输出到 HQ-KB/01-hq-overview.html”。
 
 3. 运行 `npm run build`。
 
@@ -149,6 +148,7 @@ npm run deploy
 
 - **构建**：`scripts/build.mjs` 读 `kbs.json`，扫描每个知识库（主页数、标题、简介、关键词、更新时间），用 `site/index.html` 的占位符生成首页，再把 `site/` 和知识库目录复制到 `dist/`。
 - **页面原样发布**：知识库 HTML 不做改写，各自的样式、脚本和 CSP 保持原样。首页与知识库之间是普通链接，没有 iframe。
+- **图标**：源文件是 `design/airjelly-color.png`（640×640，透明背景）。`site/assets/` 里放好 favicon.ico、32px、192px、512px、Apple touch icon 和 maskable 版本；换图标时替换这些 PNG，或按同样尺寸从新源图导出。
 - **安全头**：`site/_headers` 设置 `X-Content-Type-Options: nosniff`、`X-Frame-Options: SAMEORIGIN` 等响应头。
 - **本地服务**：`scripts/serve.mjs` 是一个小的静态服务器，遇到 PDF/CSV 等下载文件会带上正确的 MIME 和 `Content-Disposition`。
 

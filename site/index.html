@@ -7,9 +7,13 @@
 <meta name="color-scheme" content="light dark">
 <title><!--kb:title--></title>
 <meta name="description" content="<!--kb:description-->">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="<!--kb:title-->">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f2ec">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121413">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/app.css">
 </head>
@@ -20,12 +24,7 @@
 <header class="masthead">
   <div class="masthead-inner">
     <a class="wordmark" href="./" aria-label="<!--kb:title-->首页">
-      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
-        <circle cx="16" cy="16" r="11"/>
-        <path d="M16 1.5v5M16 25.5v5M1.5 16h5M25.5 16h5"/>
-        <circle cx="16" cy="16" r="3.6" stroke-width="1.6"/>
-        <circle cx="16" cy="16" r="1.1" fill="currentColor" stroke="none"/>
-      </svg>
+      <img class="wordmark-mark" src="assets/logo-64.png" width="26" height="26" alt="" decoding="async">
       <!--kb:title-->
       <small>HTML 知识库</small>
     </a>

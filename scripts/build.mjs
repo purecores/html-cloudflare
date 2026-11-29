@@ -316,8 +316,7 @@ function render404(template, library) {
   return template.replace(/<!--kb:title-->/g, escapeHtml(library.site.title || '知识库'));
 }
 
-function writeManifest(dist, library) {
-  const manifest = {
+function writeManifest(dist, library) {  const manifest = {
     name: library.site.title || '知识库',
     short_name: library.site.title || '知识库',
     description: library.site.description || '',
@@ -328,7 +327,9 @@ function writeManifest(dist, library) {
     theme_color: '#f4f2ec',
     lang: 'zh-CN',
     icons: [
-      { src: 'assets/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+      { src: 'assets/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: 'assets/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
   };
   return fsp.writeFile(path.join(dist, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2), 'utf8');

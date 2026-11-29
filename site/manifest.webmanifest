@@ -1,19 +1,31 @@
 {
-  "name": "知识库 · HTML 阅读器",
+  "name": "知识库",
   "short_name": "知识库",
-  "description": "把 HTML 知识页收进一个书架。按卷阅读，全文检索，在电脑和手机上都能打开。",
+  "description": "把仓库里的 HTML 知识库发布成一个静态站点。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#eef0ed",
-  "theme_color": "#eef0ed",
+  "background_color": "#f4f2ec",
+  "theme_color": "#f4f2ec",
   "lang": "zh-CN",
   "icons": [
     {
-      "src": "assets/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
