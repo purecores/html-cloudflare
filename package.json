@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A shelf and reader for HTML knowledge bases, built for Cloudflare Workers.",
+  "description": "A minimal index for HTML knowledge bases, deployed on Cloudflare Workers.",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -13,7 +13,6 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
-    "pagefind": "^1.6.0",
     "wrangler": "^4.166.0"
   }
 }

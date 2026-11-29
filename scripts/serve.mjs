@@ -10,8 +10,6 @@ const root = path.resolve(__dirname, '..');
 const distDir = path.join(root, 'dist');
 const siteDir = path.join(root, 'site');
 const configPath = path.join(root, 'kbs.json');
-const soupaultDir = path.join(root, 'soupault');
-const soupaultConfigPath = path.join(root, 'soupault.toml');
 const port = Number(process.env.PORT || 4173);
 
 const MIME = new Map(Object.entries({
@@ -36,18 +34,30 @@ const MIME = new Map(Object.entries({
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
   '.pdf': 'application/pdf',
+  '.csv': 'text/csv; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
   '.mp4': 'video/mp4',
   '.webm': 'video/webm',
+  '.zip': 'application/zip',
+  '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 }));
+
+const DOWNLOAD_EXTENSIONS = new Set(['.pdf', '.csv', '.md', '.zip', '.xlsx', '.docx']);
 
 function sendFile(req, res, file, status = 200) {
   const stat = fs.statSync(file);
   const type = MIME.get(path.extname(file).toLowerCase()) || 'application/octet-stream';
-  res.writeHead(status, {
+  const headers = {
     'Content-Type': type,
     'Content-Length': stat.size,
     'Cache-Control': 'no-store',
-  });
+  };
+  if (DOWNLOAD_EXTENSIONS.has(path.extname(file).toLowerCase())) {
+    const name = encodeURIComponent(path.basename(file)).replace(/['()*]/g, (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`);
+    headers['Content-Disposition'] = `inline; filename*=UTF-8''${name}`;
+  }
+  res.writeHead(status, headers);
   if (req.method === 'HEAD') {
     res.end();
     return;
@@ -62,8 +72,8 @@ function resolveRequestPath(requestUrl) {
   } catch {
     return null;
   }
-  if (pathname.endsWith('/')) pathname += 'index.html';
   if (pathname === '/') pathname = '/index.html';
+  if (pathname.endsWith('/')) pathname += 'index.html';
   const resolved = path.normalize(path.join(distDir, pathname));
   if (resolved !== distDir && !resolved.startsWith(distDir + path.sep)) return null;
   return resolved;
@@ -105,64 +115,77 @@ const server = http.createServer(async (req, res) => {
 server.listen(port, '127.0.0.1', () => {
   console.log('');
   console.log(`本地预览：http://localhost:${port}`);
-  console.log('改动 site/、soupault/ 或知识库目录会自动重新构建。');
+  console.log('改动 site/ 或 kbs.json 会自动重新构建。');
 });
 
 const watched = new Map();
+let watchedConfigSlugs = new Set();
 
 function watchDir(dir) {
-  if (!dir || watched.has(dir)) return;
+  if (!dir || watched.has(dir)) return false;
   try {
-    if (!fs.statSync(dir).isDirectory()) return;
+    if (!fs.statSync(dir).isDirectory()) return false;
   } catch {
-    return;
+    return false;
   }
   try {
     const watcher = fs.watch(dir, { recursive: true }, triggerRebuild);
     watcher.on('error', () => {});
     watched.set(dir, watcher);
+    return true;
   } catch (error) {
     console.warn(`无法监听目录：${dir}（${error.message}）`);
+    return false;
   }
 }
 
-function watchSettings() {
-  let config = null;
-  const loadConfig = async () => {
-    try {
-      config = JSON.parse(await fsp.readFile(configPath, 'utf8'));
-    } catch {
-      // The build already reported a config problem.
-    }
-  };
-
-  watchDir(siteDir);
-  watchDir(soupaultDir);
+async function syncWatchedKbs() {
+  let config;
   try {
-    fs.watch(soupaultConfigPath, triggerRebuild);
+    config = JSON.parse(await fsp.readFile(configPath, 'utf8'));
   } catch {
-    // The build reports a missing Soupault config.
+    // The build reports config problems; keep watching what we already have.
+    return;
   }
-  const configTimer = { id: null };
-  fs.watch(configPath, () => {
+  const next = new Set();
+  for (const kb of Array.isArray(config.kbs) ? config.kbs : []) {
+    if (!kb?.source) continue;
+    next.add(kb.source);
+    watchDir(path.resolve(root, kb.source));
+  }
+  for (const source of watchedConfigSlugs) {
+    if (next.has(source)) continue;
+    const dir = path.resolve(root, source);
+    const watcher = watched.get(dir);
+    if (!watcher) continue;
+    watcher.close();
+    watched.delete(dir);
+  }
+  watchedConfigSlugs = next;
+}
+
+watchDir(siteDir);
+
+/* Watch the repository root non-recursively so an editor that saves
+   kbs.json by renaming a temp file still triggers a rebuild. */
+const configTimer = { id: null };
+let watchingConfig = false;
+try {
+  fs.watch(root, (_event, filename) => {
+    if (filename && String(filename) !== 'kbs.json') return;
     clearTimeout(configTimer.id);
     configTimer.id = setTimeout(async () => {
-      await loadConfig();
-      watchDir(siteDir);
-      watchDir(soupaultDir);
-      for (const kb of Array.isArray(config?.kbs) ? config.kbs : []) {
-        if (kb?.source) watchDir(path.resolve(root, kb.source));
-      }
-      await rebuild();
+      await syncWatchedKbs();
+      rebuild();
     }, 180);
   });
-
-  loadConfig().then(() => {
-    for (const kb of Array.isArray(config?.kbs) ? config.kbs : []) {
-      if (kb?.source) watchDir(path.resolve(root, kb.source));
-    }
-  });
+  watchingConfig = true;
+} catch {
+  // The build reports a missing config. Do not fail startup over it.
 }
+
+await syncWatchedKbs();
+if (!watchingConfig) console.warn('未能监听 kbs.json；修改该文件后请重新启动本地服务。');
 
 let rebuildTimer;
 let rebuilding = false;
@@ -192,5 +215,3 @@ function triggerRebuild() {
   clearTimeout(rebuildTimer);
   rebuildTimer = setTimeout(rebuild, 180);
 }
-
-watchSettings();

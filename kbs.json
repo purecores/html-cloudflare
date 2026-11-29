@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "知识库",
-    "description": "把 HTML 知识页收进一个书架。按卷阅读，全文检索，在电脑和手机上都能打开。",
+    "description": "电机、横切机与 EPLAN 绘图，三套 HTML 知识库按原始页面发布。",
     "repo": "https://github.com/purecores/html-cloudflare"
   },
   "kbs": [
@@ -11,9 +11,14 @@
       "title": "电机知识库",
       "subtitle": "分卷版 · 7 卷 + 总览",
       "description": "从磁路、能量法与三相坐标出发，穿过本体、功率电子、控制、NVH 与设计成本，最后收进一册速查。",
-      "tags": ["磁路", "控制", "NVH", "设计", "速查"],
+      "topics": [
+        "磁路",
+        "控制",
+        "NVH",
+        "设计",
+        "速查"
+      ],
       "unit": "卷",
-      "accent": "#a94f2a",
       "order": 1
     },
     {
@@ -22,9 +27,14 @@
       "title": "BHS HQ 横切机",
       "subtitle": "电气订单处理知识库",
       "description": "从横切机原理、EPLAN 图纸、Beckhoff IO 与 SV 需求，到 BOM、SAP、改图流程和英文图纸表达，覆盖 HQ 订单处理的完整链路。",
-      "tags": ["横切机", "EPLAN", "Beckhoff", "BOM", "SAP"],
+      "topics": [
+        "横切机",
+        "EPLAN",
+        "Beckhoff",
+        "BOM",
+        "SAP"
+      ],
       "unit": "篇",
-      "accent": "#3f6675",
       "order": 2
     },
     {
@@ -33,9 +43,13 @@
       "title": "EPLAN 绘图知识库",
       "subtitle": "HQ 横切机 · AZARIA 234 页图纸案例",
       "description": "以 AZARIA 项目为案例，从项目输入、图框骨架、页结构与符号，到主回路、PLC/IO、端子电缆、报表 BOM 与输出评审，按实际出图流程整理。",
-      "tags": ["EPLAN", "电气图纸", "BOM", "模板"],
+      "topics": [
+        "EPLAN",
+        "电气图纸",
+        "BOM",
+        "模板"
+      ],
       "unit": "篇",
-      "accent": "#4c7355",
       "order": 3
     }
   ]
