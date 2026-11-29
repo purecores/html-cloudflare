@@ -44,7 +44,8 @@ npm run build
 ├─ EPLAN-KB/
 ├─ design/               图标源文件 airjelly-color.png
 ├─ kbs.json              知识库清单
-├─ wrangler.jsonc        Cloudflare Workers 静态资源配置
+├─ worker.js             Worker 入口，只把请求转给静态资源
+├─ wrangler.jsonc        Cloudflare Workers 配置
 ├─ dist/                 构建产物（不提交）
 └─ node_modules/
 ```
@@ -124,20 +125,20 @@ npm run build
 
 推荐用 Workers Builds 连接 GitHub 仓库，之后每次推送都会自动构建发布。
 
-1. 把仓库推到 GitHub。
+这个 Worker 已经连接了 `purecores/html-cloudflare`，生产分支 `main`。连接信息记在这里：
 
-2. 打开 Cloudflare 控制台的 **Workers & Pages**，选择 **Create application** → **GitHub**，选中 `purecores/html-cloudflare`。
+- **Build command**：`npm ci --include=dev && npm run build`
+- **Deploy command**：`npx wrangler deploy`
+- **Root directory**：`/`
+- Worker 名称必须和 `wrangler.jsonc` 里的 `name` 一致：`html-cloudflare`
 
-3. 构建配置：
+重新连接或换仓库时：打开该 Worker 的 **设置 → 构建 → Git 存储库 → 连接**，选仓库、分支并填上表里的命令。连接后推送任意提交到 `main` 就会触发构建；**部署** 标签里能看到每次构建的来源和状态。
 
-   - **Build command**：`npm ci --include=dev && npm run build`
-   - **Deploy command**：`npx wrangler deploy`
-   - **Root directory**：`/`（默认）
-   - Worker 名称必须和 `wrangler.jsonc` 里的 `name` 一致：`html-cloudflare`
+> Workers Builds 只给带脚本的 Worker 提供 Git 触发器。本站是静态资源，`worker.js` 只把所有请求转给 `env.ASSETS`，作用就是让 Worker 具备脚本入口，不能删。
 
-4. 首次部署完成后，到该 Worker 的 **Settings → Domains & Routes → Add → Custom domain** 绑定域名。
+如果控制台提示「此项目已与您的 Git 帐户断开连接」或「提取 GitHub 用户或组织详细信息时出错」，说明 Cloudflare 的 GitHub App 授权失效了。到 GitHub 的 **Settings → Applications → Installed GitHub Apps → Cloudflare Workers and Pages → Configure** 确认它仍然安装、且包含本仓库，然后回到控制台重新连接。这个页面可能需要重新输入 GitHub 密码。
 
-本机直接部署：
+不想用 Git 构建时，也可以在本机直接部署：
 
 ```powershell
 npx wrangler login
