@@ -4,9 +4,10 @@
 
 当前收录：
 
-- **电机知识库**（`Motor-KB/`）：20 卷 + 总览
+- **电机知识库**（`motor-kb/`）：20 卷 + 总览，另附符号总表、代号总表与代号改动说明
 - **BHS HQ 横切机**（`HQ-KB/`）：45 篇 + 总览
 - **EPLAN 绘图知识库**（`EPLAN-KB/`）：22 篇 + 总览
+- **RS 原纸架电气**（`RS-KB/`）：16 个专题页 + 总览，33 张真实图纸截图
 
 ## 本地运行
 
@@ -39,9 +40,10 @@ npm run build
 ├─ scripts/
 │  ├─ build.mjs          扫描 kbs.json，复制知识库，生成首页与 404
 │  └─ serve.mjs          本地预览 + 自动重建
-├─ Motor-KB/             知识库 HTML 与资源
+├─ motor-kb/             知识库 HTML 与资源
 ├─ HQ-KB/
 ├─ EPLAN-KB/
+├─ RS-KB/                RS 原纸架电气，assets/drawings 为图纸截图
 ├─ design/               图标源文件 airjelly-color.png
 ├─ kbs.json              知识库清单
 ├─ worker.js             Worker 入口，只把请求转给静态资源
@@ -95,9 +97,10 @@ npm run build
 
 这些知识页由 `answer-me-with-html` 技能从 Markdown 源稿生成。源稿留在知识库目录里，但不随站点发布：
 
-- `Motor-KB/src/`：21 份 Markdown，`index.md` 与 `01-math-em.md` … `20-reference.md`
+- `motor-kb/src/`：24 份 Markdown，`index.md`、`01-math-em.md` … `20-reference.md`，以及 `symbols.md`、`codes.md`、`codes-changes.md`
 - `HQ-KB/drafts/`：46 份 Markdown，`00-index.md` 对应 `index.html`
 - `EPLAN-KB/drafts/`：28 份 Markdown，`index.md` 对应 `index.html`
+- `RS-KB/src/`：17 份 Markdown，`index.md` 对应 `index.html`；`build-all.py` 可一次重渲染全部页面，`check-src.py` 检查跨页链接与图片
 
 更新一页的流程：
 

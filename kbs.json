@@ -1,16 +1,16 @@
 {
   "site": {
     "title": "知识库",
-    "description": "电机、横切机与 EPLAN 绘图，三套 HTML 知识库按原始页面发布。",
+    "description": "电机、横切机、EPLAN 绘图与原纸架电气，四套 HTML 知识库按原始页面发布。",
     "repo": "https://github.com/purecores/html-cloudflare"
   },
   "kbs": [
     {
       "slug": "motor-one",
-      "source": "Motor-KB",
+      "source": "motor-kb",
       "title": "电机知识库",
-      "subtitle": "20 卷扩展版 · 20 卷 + 总览",
-      "description": "从数学与场、磁路、三相坐标出发，穿过本体、功率电子、控制理论、FOC 与无传感器、NVH、热与机械，最后落到应用、制造、测试和速查。",
+      "subtitle": "20 卷扩展版 · 符号与代号总表",
+      "description": "从数学与场、磁路、三相坐标出发，穿过本体、功率电子、控制理论、FOC 与无传感器、NVH、热与机械，最后落到应用、制造、测试和速查；附符号总表与代号总表。",
       "topics": [
         "磁路",
         "FOC",
@@ -51,6 +51,22 @@
       ],
       "unit": "篇",
       "order": 3
+    },
+    {
+      "slug": "rs-kb",
+      "source": "RS-KB",
+      "title": "RS 原纸架电气",
+      "subtitle": "奥迪斯丹与山东恒升订单 · 16 个专题页",
+      "description": "面向刚接手 RS 原纸架订单与改图的电气工程师：从瓦线定位、术语、机型配置，到图纸体系、IO 点表、DEX 接口、安全回路、订单流程、改图 SOP 与 BOM 核对，全部基于真实订单图纸。",
+      "topics": [
+        "原纸架",
+        "瓦线",
+        "IO 点表",
+        "DEX",
+        "改图 SOP"
+      ],
+      "unit": "篇",
+      "order": 4
     }
   ]
 }
