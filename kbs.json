@@ -56,13 +56,13 @@
       "slug": "rs-kb",
       "source": "RS-KB",
       "title": "RS 原纸架电气",
-      "subtitle": "奥迪斯丹与山东恒升订单 · 16 个专题页",
-      "description": "面向刚接手 RS 原纸架订单与改图的电气工程师：从瓦线定位、术语、机型配置，到图纸体系、IO 点表、DEX 接口、安全回路、订单流程、改图 SOP 与 BOM 核对，全部基于真实订单图纸。",
+      "subtitle": "v2.0 重构版 · 19 个专题页 + 总览",
+      "description": "面向独立负责 RS 原纸架订单、EPLAN P8 2025 改图与 SAP BOM 释放的电气工程师：五大模块顺号，从瓦线定位、术语、电气系统与图纸精读，到接单、SV 解码、VC 选版、改图四落点、ILC 释放与终验。",
       "topics": [
         "原纸架",
-        "瓦线",
-        "IO 点表",
-        "DEX",
+        "EPLAN P8",
+        "SAP BOM",
+        "SV/VC",
         "改图 SOP"
       ],
       "unit": "篇",
